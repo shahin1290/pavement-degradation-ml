@@ -7,14 +7,15 @@ import {
 
 import { useResults, Loading, SimpleTable, fmt } from './common';
 import { loadResults } from '../../services/results';
+import { LAYER_LABEL, layerText } from '../../services/layers';
 
 // Road factors, soil type and moisture vs the layer moduli
 // (data: soil_effect.json from soil_effect.py; moisture_surveys.json from moisture_effect.py, both regions).
 // Every result in three versions: A main model, B within the same road, C without limit values.
 // ✓ robust = significant with the same sign in A, B and C.
 const LAYERS = [
-  { id: 'E1', name: 'E1 asphalt' }, { id: 'E2', name: 'E2 base' },
-  { id: 'E3', name: 'E3 subbase' }, { id: 'E4', name: 'E4 subgrade' },
+  { id: 'E1', name: 'E1 asphalt' }, { id: 'E2', name: 'Mr2 base' },
+  { id: 'E3', name: 'Mr3 subbase' }, { id: 'E4', name: 'Mr4 subgrade' },
 ];
 const pct = (v, d = 0) => (v == null ? '–' : `${v > 0 ? '+' : ''}${fmt(v, d)}%`);
 
@@ -120,15 +121,15 @@ function Example({ ex }) {
         highlight={(r) => r.total}
         columns={[
           { key: 'date', label: 'Survey', align: 'left', format: (v, r) => (r.total ? <b>{v}</b> : v) },
-          ...LAYERS.map((l) => ({ key: l.id, label: `${l.id} (MPa)`, format: (v, r) => (r.total ? <b>{fmt(v)}</b> : fmt(v)) })),
+          ...LAYERS.map((l) => ({ key: l.id, label: `${LAYER_LABEL[l.id]} (MPa)`, format: (v, r) => (r.total ? <b>{fmt(v)}</b> : fmt(v)) })),
           { key: 'rms', label: 'Fit error', format: (v, r) => (r.total ? '' : `${fmt(v, 1)}%`) },
           { key: 'usable', label: 'Used?', format: (v, r) => (r.total ? '' : v ? 'yes' : 'no (> 5%)') },
-          { key: 'at_limit', label: 'At a limit', align: 'left', format: (v, r) => (r.total ? '' : v || '–') },
+          { key: 'at_limit', label: 'At a limit', align: 'left', format: (v, r) => (r.total ? '' : (v ? layerText(v) : '–')) },
         ]}
       />
       {usable.length > 0 && ex.location_value && (
         <Typography variant="body2" sx={{ mb: 1 }}>
-          Example for E3: ({usable.map((s) => s.E3).join(' × ')})^(1/{usable.length}) = <b>{fmt(ex.location_value.E3)} MPa</b>.
+          Example for Mr3: ({usable.map((s) => s.E3).join(' × ')})^(1/{usable.length}) = <b>{fmt(ex.location_value.E3)} MPa</b>.
         </Typography>
       )}
       <Typography variant="body2" sx={{ mb: 1 }}>
@@ -173,13 +174,13 @@ function MoistureTable() {
           { key: 'date', label: 'Survey', align: 'left' },
           { key: 'rain_mm', label: 'Rain, 14 days before', format: (v) => `${v} mm` },
           { key: 'E1', label: 'E1 (MPa)', format: (v) => fmt(v) },
-          { key: 'E2', label: 'E2 (MPa)', format: (v) => fmt(v) },
-          { key: 'E3', label: 'E3 (MPa)', format: (v) => fmt(v) },
-          { key: 'E4', label: 'E4 (MPa)', format: (v, r) => (r.rain_mm === wettest[r.region] ? <b>{fmt(v)}</b> : fmt(v)) },
+          { key: 'E2', label: 'Mr2 (MPa)', format: (v) => fmt(v) },
+          { key: 'E3', label: 'Mr3 (MPa)', format: (v) => fmt(v) },
+          { key: 'E4', label: 'Mr4 (MPa)', format: (v, r) => (r.rain_mm === wettest[r.region] ? <b>{fmt(v)}</b> : fmt(v)) },
         ]}
       />
       <Typography variant="body2" sx={{ mb: 1 }}>
-        <b>What it shows:</b> in the wettest survey of each region (highlighted) the subgrade E4 is the lowest, about half of the
+        <b>What it shows:</b> in the wettest survey of each region (highlighted) the subgrade Mr4 is the lowest, about half of the
         other surveys. The asphalt E1 hardly changes.
       </Typography>
       <Typography variant="body2" color="text.secondary">

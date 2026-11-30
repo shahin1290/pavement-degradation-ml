@@ -40,6 +40,11 @@ export function predictModuli(inputs) {
   return request('/api/predict', { method: 'POST', body: JSON.stringify(inputs) });
 }
 
+/** Digital twin: strains, grade and bowl for one road point now and after a change (load, overlay, season, base). */
+export function twinWhatIf(body) {
+  return request('/api/twin/whatif', { method: 'POST', body: JSON.stringify(body) });
+}
+
 /** Which inputs the current model needs, its limits and test accuracy. */
 export function getModelInfo() {
   return request('/api/model-info');

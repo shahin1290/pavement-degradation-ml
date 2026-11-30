@@ -65,7 +65,7 @@ function StrainPanel({ strain }) {
       <Typography variant="h6" gutterBottom>From stiffness to road condition</Typography>
       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, alignItems: 'center', mb: 2 }}>
         <Step n={1} title="Deflection bowl" text="measured by the TSD" />
-        <Step n={2} title="Layer stiffness" text="E1–E4 from the ML model" />
+        <Step n={2} title="Layer stiffness" text="E1, Mr2–Mr4 from the ML model" />
         <Step n={3} title="Strain" text="how much the layers stretch" />
         <Step n={4} title="Condition grade" text="Finnish limits" last />
       </Box>

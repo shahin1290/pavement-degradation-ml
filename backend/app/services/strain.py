@@ -47,11 +47,11 @@ def _fields(lam, nu, G, f, f1, f2, f3):
     return w, u, sz, tr
 
 
-def critical_strains(E_mpa, thk_mm):
+def critical_strains(E_mpa, thk_mm, wheel_kn=WHEEL_KN, pressure_kpa=PRESSURE_KPA):
     """Returns (asphalt tension, subgrade compression) in microstrain under the wheel centre."""
     lam = _LAM; L = lam.size; n = 4
     h = [t / 1000 for t in thk_mm]
-    p = PRESSURE_KPA * 1e3; a = math.sqrt(WHEEL_KN * 1e3 / (math.pi * p))
+    p = pressure_kpa * 1e3; a = math.sqrt(wheel_kn * 1e3 / (math.pi * p))
     E = np.asarray(E_mpa, float) * 1e6; nu = np.asarray(NU); G = E / (2 * (1 + nu))
     nun = [4, 4, 4, 2]; off = np.concatenate([[0], np.cumsum(nun)]); N = off[-1]
     A = np.zeros((L, N, N)); b = np.zeros((L, N))

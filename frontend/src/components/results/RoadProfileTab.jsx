@@ -21,9 +21,9 @@ const SURVEY_STYLE = [
 ];
 const VARS = [
   { id: 'E1', label: 'E1 asphalt (MPa)', log: true, fitOnly: true },
-  { id: 'E2', label: 'E2 base (MPa)', log: true, fitOnly: true },
-  { id: 'E3', label: 'E3 subbase (MPa)', log: true, fitOnly: true },
-  { id: 'E4', label: 'E4 subgrade (MPa)', log: true, fitOnly: true },
+  { id: 'E2', label: 'Mr2 base (MPa)', log: true, fitOnly: true },
+  { id: 'E3', label: 'Mr3 subbase (MPa)', log: true, fitOnly: true },
+  { id: 'E4', label: 'Mr4 subgrade (MPa)', log: true, fitOnly: true },
   { id: 'D0', label: 'D0 deflection at 20 °C (µm)' },
   { id: 'D900', label: 'D900 deflection at 20 °C (µm)' },
   { id: 'thk1_mm', label: 'Asphalt thickness (mm)' },

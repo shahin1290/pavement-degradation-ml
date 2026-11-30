@@ -38,7 +38,7 @@ export const CORE_INPUTS = [
 // Response fields of POST /api/predict
 export const MODULI = [
   { key: 'E1_Asphalt_MPa',  target: 'E1', label: 'E1 — Asphalt' },
-  { key: 'E2_Base_MPa',     target: 'E2', label: 'E2 — Base' },
-  { key: 'E3_Subbase_MPa',  target: 'E3', label: 'E3 — Subbase' },
-  { key: 'E4_Subgrade_MPa', target: 'E4', label: 'E4 — Subgrade' },
+  { key: 'E2_Base_MPa',     target: 'E2', label: 'Mr2 — Base' },
+  { key: 'E3_Subbase_MPa',  target: 'E3', label: 'Mr3 — Subbase' },
+  { key: 'E4_Subgrade_MPa', target: 'E4', label: 'Mr4 — Subgrade' },
 ];

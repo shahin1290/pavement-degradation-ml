@@ -3,6 +3,7 @@ import { alpha } from '@mui/material/styles';
 
 import { useResults, Loading, SimpleTable, fmt, fmtPct } from './common';
 import { useRegion } from '../../services/region';
+import { LAYER_LABEL } from '../../services/layers';
 
 // Unrealistic = the bowl fits well WITHOUT limits, but a modulus is more than 2 % outside the limits.
 
@@ -49,7 +50,7 @@ function Step({ n, title, subtitle, last, children }) {
   );
 }
 
-/** E1 / E2 / E3 / E4 with impossible values in red. */
+/** E1 / Mr2 / Mr3 / Mr4 with impossible values in red. */
 function Moduli({ values, limits }) {
   return (
     <Box component="span" sx={{ fontVariantNumeric: 'tabular-nums' }}>
@@ -89,7 +90,7 @@ function OptionCard({ o, chosen, base }) {
           const diff = base && (lo !== base.limits[e][0] || hi !== base.limits[e][1]);
           return (
             <Box key={e} sx={{ display: 'contents' }}>
-              <Typography variant="body2" color="text.secondary">{name} {e}</Typography>
+              <Typography variant="body2" color="text.secondary">{name} {LAYER_LABEL[e]}</Typography>
               <Typography variant="body2" sx={{ fontWeight: diff ? 700 : 400, fontVariantNumeric: 'tabular-nums' }}>
                 {fmt(lo)} – {fmt(hi)} MPa
               </Typography>
@@ -164,7 +165,7 @@ function SummaryTab() {
               columns={[
                 { key: 'road', label: 'Road, survey', align: 'left', format: (v, r) => <span><b>{v}</b>, {r.date}</span> },
                 {
-                  key: 'no_limits', label: 'Without limits: E1 / E2 / E3 / E4 (MPa)',
+                  key: 'no_limits', label: 'Without limits: E1 / Mr2 / Mr3 / Mr4 (MPa)',
                   format: (v, r) => <span><Moduli values={v} limits={b.limits} /> <small>(fit {fmt(r.rms_no_limits, 1)}%)</small></span>,
                 },
                 {
@@ -199,7 +200,7 @@ function SummaryTab() {
       <Step
         n={4}
         title="Backcalculate all data with limits, and choose"
-        subtitle="Both options were run on all bowls. The stricter New limits leave many bowls without a good fit, mostly because the base (E2 ≥ 200) and subbase (E3 ≥ 100) minimums are too high for many roads."
+        subtitle="Both options were run on all bowls. The stricter New limits leave many bowls without a good fit, mostly because the base (Mr2 ≥ 200) and subbase (Mr3 ≥ 100) minimums are too high for many roads."
       >
         <SimpleTable
           rows={[...(comp?.by_survey || []).map((s, i) => ({ name: s.date, i })), { name: 'All surveys', i: -1 }]}

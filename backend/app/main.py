@@ -7,10 +7,13 @@ from backend.app.models.schemas import (
     ModelInfoResponse,
     StrainResult,
     BackcalcResult,
+    WhatIfRequest,
+    WhatIfResponse,
 )
 from backend.app.services.predictor import predictor_service, MissingInputError
 from backend.app.services import strain as strain_service
 from backend.app.services import backcalc as backcalc_service
+from backend.app.services import twin as twin_service
 
 
 app = FastAPI(
@@ -101,3 +104,17 @@ def predict(request: PredictionRequest):
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# --------------------------------------------------
+# Digital twin: what-if scenario for one road point
+# --------------------------------------------------
+
+@app.post("/api/twin/whatif", response_model=WhatIfResponse)
+def twin_whatif(request: WhatIfRequest):
+    try:
+        return WhatIfResponse(**twin_service.whatif(
+            request.thk_mm, request.E_MPa, wheel_kn=request.wheel_kN, overlay_mm=request.overlay_mm,
+            subgrade_factor=request.subgrade_factor, base_mpa=request.base_MPa))
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))

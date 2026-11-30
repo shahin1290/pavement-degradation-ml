@@ -13,6 +13,7 @@ import { predictModuli, getModelInfo } from '../services/api';
 import { INPUT_DEFINITIONS, INPUT_GROUPS, CORE_INPUTS, MODULI } from '../data/predictorInputs';
 import { EXAMPLE_CASES } from '../data/exampleCases';
 import { loadResults } from '../services/results';
+import { LAYER_LABEL } from '../services/layers';
 
 const toFormValues = (inputs) =>
   Object.fromEntries(Object.entries(inputs).map(([k, v]) => [k, String(v)]));
@@ -97,7 +98,7 @@ function PredictorPage({ preset }) {
   return (
     <>
       <Section
-        title="🤖 ML Model — Predict Layer Moduli E1–E4"
+        title="🤖 ML Model — Predict Layer Moduli (E1, Mr2, Mr3, Mr4)"
         intro="Enter a TSD deflection basin (corrected to 20 °C asphalt temperature) and the layer thicknesses.
           The trained model returns the four layer moduli of the 4-layer structure (asphalt, base, subbase, subgrade)
           at 20 °C in milliseconds, instead of an iterative ERAPave backcalculation. The holdout cases and the cases
@@ -329,7 +330,7 @@ function ModelInfo({ info }) {
         <TableBody>
           {info.targets.map((t) => (
             <TableRow key={t}>
-              <TableCell>{t}</TableCell>
+              <TableCell>{LAYER_LABEL[t] || t}</TableCell>
               <TableCell align="right">{metrics[t] ? `${metrics[t].median_error_pct.toFixed(1)}%` : '–'}</TableCell>
               <TableCell align="right">{metrics[t] ? `${metrics[t].p80_error_pct.toFixed(1)}%` : '–'}</TableCell>
               <TableCell align="right">{metrics[t] ? metrics[t].r2_log.toFixed(3) : '–'}</TableCell>

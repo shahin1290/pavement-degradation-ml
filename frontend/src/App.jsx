@@ -9,8 +9,9 @@ import VariablesPage from './pages/VariablesPage';
 import ObjectivePage from './pages/ObjectivePage';
 import WorkPackagesPage from './pages/WorkPackagesPage';
 import ResultsPage from './pages/ResultsPage';
+import DigitalTwinPage from './pages/DigitalTwinPage';
 
-// Tabs follow the project story: goal -> roadmap -> data -> backcalculation -> ML model.
+// Tabs follow the project story: goal -> roadmap -> data -> backcalculation -> ML model -> digital twin.
 // The first page opens by default. To add a page: create it in src/pages/ and add one line here.
 const PAGES = [
   { id: 'objective', label: '🎯 Project Overview', component: ObjectivePage },
@@ -18,6 +19,7 @@ const PAGES = [
   { id: 'variables', label: '📋 Input Data', component: VariablesPage },
   { id: 'results', label: '🧮 Backcalculation', component: ResultsPage },
   { id: 'predictor', label: '🤖 ML Model', component: PredictorPage },
+  { id: 'twin', label: '🛰️ Digital Twin', component: DigitalTwinPage },
 ];
 
 function App() {

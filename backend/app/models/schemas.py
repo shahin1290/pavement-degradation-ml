@@ -79,6 +79,34 @@ class BackcalcResult(BaseModel):
     seconds: Optional[float] = None
 
 
+class WhatIfRequest(BaseModel):
+    """Digital twin scenario for one road point."""
+    thk_mm: List[float] = Field(..., description="Asphalt, base, subbase thickness (mm)", example=[130, 285, 787])
+    E_MPa: List[float] = Field(..., description="E1, Mr2, Mr3, Mr4 (MPa)", example=[3490, 223, 119, 176])
+    wheel_kN: float = Field(50.0, description="Wheel load (kN), contact pressure 800 kPa")
+    overlay_mm: float = Field(0.0, description="Extra asphalt on top (mm)")
+    subgrade_factor: float = Field(1.0, description="Multiplier for Mr4, e.g. 0.5 for an assumed wet season")
+    base_MPa: Optional[float] = Field(None, description="Replace Mr2 with this value (MPa)")
+
+
+class TwinState(BaseModel):
+    E_MPa: List[float]
+    thk_mm: List[float]
+    wheel_kN: float
+    asphalt_tension_ue: float
+    subgrade_compression_ue: float
+    grade: str
+    bowl_um: List[float]
+
+
+class WhatIfResponse(BaseModel):
+    now: TwinState
+    scenario: TwinState
+    sensors_mm: List[float]
+    grade_limits_ue: List[float]
+    changes: Dict[str, Optional[float]]
+
+
 class PredictionResponse(BaseModel):
     E1_Asphalt_MPa: float = Field(..., description="Predicted asphalt layer modulus")
     E2_Base_MPa: float = Field(..., description="Predicted base layer modulus")

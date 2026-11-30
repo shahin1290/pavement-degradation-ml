@@ -4,6 +4,7 @@ import { Box, Button, Chip, MenuItem, TextField, ToggleButton, ToggleButtonGroup
 import { toRows, toCsv, downloadCsv } from '../../services/results';
 import { useResults, Loading, SimpleTable, fmt, fmtPct } from './common';
 import { useRegion } from '../../services/region';
+import { LAYER_LABEL } from '../../services/layers';
 
 const DEFL = ['D0', 'D130', 'D215', 'D300', 'D450', 'D600', 'D900', 'D1200', 'D1500'];
 const DEFAULT_SURVEY_DATE = { 1: 'Aug 2022', 2: 'Sep 2023', 3: 'May 2024', 4: 'Sep 2024' };
@@ -15,7 +16,7 @@ const posKm = (key) => {
   const m = /D(\d+)$/.exec(String(key || ''));
   return m ? Number(m[1]) / 1000 : null;
 };
-const limitText = (l) => ['E1', 'E2', 'E3', 'E4'].map((e) => `${e} ${fmt(l[e][0])}–${fmt(l[e][1])}`).join(' · ');
+const limitText = (l) => ['E1', 'E2', 'E3', 'E4'].map((e) => `${LAYER_LABEL[e]} ${fmt(l[e][0])}–${fmt(l[e][1])}`).join(' · ');
 
 /** Case in the shape the predictor page expects */
 function toPredictorCase(r, region) {
@@ -99,7 +100,7 @@ function ExploreTab({ onOpenInPredictor }) {
       ),
     },
     { key: 'asphalt_temp_C', label: 'Asphalt temp.', format: (v) => (v == null ? '–' : `${fmt(v, 1)} °C`) },
-    ...['E1', 'E2', 'E3', 'E4'].map((e) => ({ key: e, label: e, format: (v) => <Modulus e={e} v={v} limits={data.limits} /> })),
+    ...['E1', 'E2', 'E3', 'E4'].map((e) => ({ key: e, label: LAYER_LABEL[e], format: (v) => <Modulus e={e} v={v} limits={data.limits} /> })),
     {
       key: 'rms_pct', label: 'Fit (RMS)', align: 'center',
       format: (v, r) => (
@@ -137,13 +138,13 @@ function ExploreTab({ onOpenInPredictor }) {
         {lim.usable > 0 && (
           <Typography variant="body2" sx={{ mt: 0.5 }}>
             Of these, <b>{fmt(lim.at)}</b> (<b>{fmtPct((100 * lim.at) / lim.usable)}</b>) have a modulus at a limit
-            {' '}({['E1', 'E2', 'E3', 'E4'].map((e) => `${e} ${fmtPct((100 * lim.per[e]) / lim.usable)}`).join(' · ')});
+            {' '}({['E1', 'E2', 'E3', 'E4'].map((e) => `${LAYER_LABEL[e]} ${fmtPct((100 * lim.per[e]) / lim.usable)}`).join(' · ')});
             {' '}<b>{fmt(lim.clean)}</b> (<b>{fmtPct((100 * lim.clean) / data.total.cases)}</b> of all cases) fit within 5% with no modulus at a limit.
           </Typography>
         )}
       </Box>
       <Typography color="text.secondary" sx={{ mb: 1 }}>
-        All backcalculated {region.name} cases (4 layers). Moduli E1–E4 in MPa. Click <strong>Predict</strong> to
+        All backcalculated {region.name} cases (4 layers). Layer moduli E1, Mr2, Mr3, Mr4 in MPa. Click <strong>Predict</strong> to
         compare the ML model with the backcalculation for any case.
       </Typography>
       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, alignItems: 'center', mb: 2 }}>

@@ -74,11 +74,11 @@ function VasterNote() {
 
       <Typography variant="body2" sx={{ mt: 2 }}>
         <b>Why thin roads fail:</b> thin layers hardly change the shape of the deflection bowl, so the bowl cannot tell the layers
-        apart. The solver then trades stiffness between them: E1 goes up to the 10,000 MPa limit and E3 down to 50 MPa.
+        apart. The solver then trades stiffness between them: E1 goes up to the 10,000 MPa limit and Mr3 down to 50 MPa.
         The bowl still fits, but those values are not real. Wrong or missing layer thicknesses in the database would have the same effect.
       </Typography>
       <Typography variant="body2" sx={{ mt: 1 }}>
-        <b>What can be trusted:</b> E2 and especially E4 (subgrade) everywhere; E1 and E3 mainly on roads thicker than about 1 m.
+        <b>What can be trusted:</b> Mr2 and especially Mr4 (subgrade) everywhere; E1 and Mr3 mainly on roads thicker than about 1 m.
       </Typography>
     </Paper>
   );

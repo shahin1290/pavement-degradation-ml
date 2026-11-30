@@ -53,7 +53,7 @@ def _fields(lam, nu, G, f, f1, f2, f3):
     return w, u, sz, tr
 
 
-def bowl(E_mpa, h_m):
+def bowl(E_mpa, h_m, wheel_kn=None, pressure_kpa=None):
     """Surface deflections (µm) at the 9 sensors for moduli E_mpa (4 values) and thicknesses h_m (3 values, metres)."""
     lam = _LAM; L = lam.size; n = 4
     E = np.asarray(E_mpa, float) * 1e6; nu = np.asarray(NU); G = E / (2 * (1 + nu))
@@ -62,7 +62,12 @@ def bowl(E_mpa, h_m):
     bas = lambda k, j, z: _basis(lam, z, (h_m[k] if k < n - 1 else 0.0), j)
     for j in range(nun[0]):
         fl = _fields(lam, nu[0], G[0], *bas(0, j, 0.0)); A[:, 0, j] = fl[2]; A[:, 1, j] = fl[3]
-    b[:, 0] = -_P * _P1
+    if wheel_kn is None and pressure_kpa is None:
+        b[:, 0] = -_P * _P1
+    else:                                   # another load: same grid, new contact radius
+        p = (pressure_kpa or PRESSURE_KPA) * 1e3
+        a = math.sqrt((wheel_kn or WHEEL_KN) * 1e3 / (math.pi * p))
+        b[:, 0] = -p * j1(lam * a) * a / lam
     row = 2
     for k in range(n - 1):
         for j in range(nun[k]):

@@ -4,9 +4,9 @@ import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, X
 // ML prediction next to the physics backcalculation of the same bowl (backend: services/backcalc.py).
 const LAYERS = [
   { key: 'E1_Asphalt_MPa', label: 'E1 Asphalt', id: 'E1' },
-  { key: 'E2_Base_MPa', label: 'E2 Base', id: 'E2' },
-  { key: 'E3_Subbase_MPa', label: 'E3 Subbase', id: 'E3' },
-  { key: 'E4_Subgrade_MPa', label: 'E4 Subgrade', id: 'E4' },
+  { key: 'E2_Base_MPa', label: 'Mr2 Base', id: 'E2' },
+  { key: 'E3_Subbase_MPa', label: 'Mr3 Subbase', id: 'E3' },
+  { key: 'E4_Subgrade_MPa', label: 'Mr4 Subgrade', id: 'E4' },
 ];
 const COLORS = { measured: '#222222', backcalc: '#2a78d6', ml: '#e07b39' };
 const fmt = (v) => Math.round(v).toLocaleString();
@@ -40,7 +40,7 @@ function BackcalcPanel({ backcalc, ml }) {
       <Typography variant="h6" gutterBottom>ML prediction vs physics backcalculation</Typography>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
         The same bowl is also backcalculated with the layered elastic solver (same model and settings as ERAPave and the
-        Excel results: 50 kN wheel, 800 kPa, 4 layers). The solver searches for the E1–E4 that reproduce the measured bowl;
+        Excel results: 50 kN wheel, 800 kPa, 4 layers). The solver searches for the layer moduli (E1, Mr2–Mr4) that reproduce the measured bowl;
         the ML model predicts them directly.
       </Typography>
 
@@ -87,7 +87,7 @@ function BackcalcPanel({ backcalc, ml }) {
           )}
           {!b.usable && (
             <Typography variant="caption" color="warning.main" component="p" sx={{ mt: 1 }}>
-              The backcalculation fits the bowl poorly (more than 5%): no set of E1–E4 explains this bowl well.
+              The backcalculation fits the bowl poorly (more than 5%): no set of layer moduli explains this bowl well.
             </Typography>
           )}
         </Paper>
@@ -120,7 +120,7 @@ function BackcalcPanel({ backcalc, ml }) {
       <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 1.5 }}>
         Both lines are calculated with the same solver; the closer a line is to the measured points, the better those moduli
         explain the measurement. If both fit well but the moduli differ, the bowl cannot tell the layers apart (several
-        combinations of E1–E4 give almost the same bowl). Backcalculation took {b.seconds} s.
+        combinations of layer moduli give almost the same bowl). Backcalculation took {b.seconds} s.
       </Typography>
     </Box>
   );

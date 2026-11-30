@@ -7,6 +7,7 @@ import { alpha } from '@mui/material/styles';
 import { toRows, toCsv, downloadCsv } from '../../services/results';
 import { useRegion } from '../../services/region';
 import { useResults, Loading, SimpleTable, fmt } from './common';
+import { layerText } from '../../services/layers';
 
 // Every usable 20 m point with its grade from both methods, with filters
 // (data: strain_points.json, written by strain/strain_analysis.py).
@@ -179,20 +180,20 @@ function RoadConditionTable() {
           { key: 'survey', label: 'Survey', align: 'left', format: (v) => data.surveys[v] },
           { key: 'thk1', label: 'Asphalt (mm)' },
           { key: 'E1', label: 'E1', format: (v) => fmt(v) },
-          { key: 'E2', label: 'E2', format: (v) => fmt(v) },
-          { key: 'E3', label: 'E3', format: (v) => fmt(v) },
-          { key: 'E4', label: 'E4', format: (v) => fmt(v) },
+          { key: 'E2', label: 'Mr2', format: (v) => fmt(v) },
+          { key: 'E3', label: 'Mr3', format: (v) => fmt(v) },
+          { key: 'E4', label: 'Mr4', format: (v) => fmt(v) },
           { key: 'D0', label: 'D0 (µm)' },
           { key: 'ours', label: 'Own strain (µε)', format: (v) => fmt(v) },
           { key: 'g_ours', label: 'Own grade', align: 'left', format: (v) => <GradeChip g={v} /> },
           { key: 'eq3', label: 'Trafikverket (µε)', format: (v) => fmt(v) },
           { key: 'g_tv', label: 'Trafikverket grade', align: 'left', format: (v) => <GradeChip g={v} /> },
           { key: 'heavy', label: 'Heavy veh./day', format: (v) => fmt(v) },
-          { key: 'at_limit', label: 'At limit', align: 'left', format: (v) => v.replaceAll(';', ', ') },
+          { key: 'at_limit', label: 'At limit', align: 'left', format: (v) => layerText(v) },
         ]}
       />
       <Typography variant="caption" color="text.secondary">
-        Moduli E1–E4 in MPa. Yellow rows: a modulus is at a limit, so the own strain is less certain.
+        Layer moduli E1, Mr2, Mr3, Mr4 in MPa. Yellow rows: a modulus is at a limit, so the own strain is less certain.
         Grades: Good &lt; {data.limits[0]}, Adequate {data.limits[0]}–{data.limits[1]}, Satisfactory {data.limits[1]}–{data.limits[2]},
         Alarming {data.limits[2]}–{data.limits[3]}, Deteriorating &gt; {data.limits[3]} µε (Saarenketo &amp; Männistö 2024).
       </Typography>
