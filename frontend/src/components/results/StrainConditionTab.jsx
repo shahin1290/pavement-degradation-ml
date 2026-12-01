@@ -4,6 +4,7 @@ import { alpha } from '@mui/material/styles';
 
 import { useResults, Loading, SimpleTable, fmt } from './common';
 import RoadConditionTable from './RoadConditionTable';
+import BowlIndicesSection from './BowlIndicesSection';
 
 // Road condition from the critical strains: how good is the road (grades with two methods)
 // (data: strain_condition.json, built by strain/strain_analysis.py).
@@ -113,6 +114,7 @@ function StrainConditionTab() {
 
       <Question n={1} title="How good is the road?" answer="⚠️ Depends on the method" tone="warning"><Q1 data={data} /></Question>
       <Question n={2} title="Road condition table: filter and analyse" answer="🔎 Every point" tone="info"><RoadConditionTable /></Question>
+      <Question n={3} title="Simple bowl measurements: what do they show?" answer="📏 Which layer" tone="info"><BowlIndicesSection /></Question>
     </>
   );
 }

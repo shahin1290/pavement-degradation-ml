@@ -1,0 +1,88 @@
+{
+ "n_clean": 19681,
+ "n_usable": 26048,
+ "rows": [
+  {
+   "id": "SCI200",
+   "name": "SCI200",
+   "where": "near the wheel (0–200 mm)",
+   "formula": "D0 − D200",
+   "corr": {
+    "E1": -0.39,
+    "E2": -0.17,
+    "E3": -0.1,
+    "E4": 0.1
+   }
+  },
+  {
+   "id": "BDI",
+   "name": "BDI",
+   "where": "middle (300–600 mm)",
+   "formula": "D300 − D600",
+   "corr": {
+    "E1": -0.21,
+    "E2": -0.43,
+    "E3": -0.44,
+    "E4": -0.13
+   }
+  },
+  {
+   "id": "BCI",
+   "name": "BCI",
+   "where": "far (900–1200 mm)",
+   "formula": "D900 − D1200",
+   "corr": {
+    "E1": -0.1,
+    "E2": -0.01,
+    "E3": -0.88,
+    "E4": -0.36
+   }
+  },
+  {
+   "id": "D1500",
+   "name": "D1500",
+   "where": "far end (1500 mm)",
+   "formula": "D1500",
+   "corr": {
+    "E1": -0.03,
+    "E2": 0.04,
+    "E3": -0.12,
+    "E4": -0.99
+   }
+  }
+ ],
+ "classes": {
+  "SCI200": {
+   "Good/Adequate": 99.7,
+   "Satisfactory": 0.2,
+   "Alarming": 0.0,
+   "Deteriorating": 0.0
+  },
+  "BCI": {
+   "Good/Adequate": 80.0,
+   "Satisfactory": 17.4,
+   "Alarming": 2.1,
+   "Deteriorating": 0.5
+  }
+ },
+ "limits": {
+  "SCI200": [
+   250,
+   300,
+   350
+  ],
+  "BCI": [
+   40,
+   60,
+   80
+  ]
+ },
+ "median": {
+  "SCI200": 106,
+  "BCI": 29
+ },
+ "p99": {
+  "SCI200": 221,
+  "BCI": 71
+ }
+}

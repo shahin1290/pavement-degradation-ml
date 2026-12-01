@@ -1,0 +1,11 @@
+region,pair,same_class_%,within_one_%,rho strain~SCI200,rho strain~Eq3,rho BCI~Mr4,rho SCI200~E1,rho BCI~strain,n_usable
+Östergötland,ours vs SCI200,21.6,63.5,,,,,,
+Östergötland,ours vs Eq. 3,41.0,96.7,,,,,,
+Östergötland,Eq. 3 vs SCI200,44.9,91.2,,,,,,
+Östergötland,ours vs BCI,27.6,70.8,,,,,,
+Östergötland,,,,0.87,0.9,-0.32,-0.5,0.17,26048.0
+Västergötland,ours vs SCI200,41.7,76.9,,,,,,
+Västergötland,ours vs Eq. 3,64.2,98.3,,,,,,
+Västergötland,Eq. 3 vs SCI200,52.1,90.9,,,,,,
+Västergötland,ours vs BCI,48.9,88.4,,,,,,
+Västergötland,,,,0.9,0.92,-0.61,-0.66,0.52,28057.0
